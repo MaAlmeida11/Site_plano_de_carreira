@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Carreira · Matheus Araújo</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f1a;
+    --surface: #161928;
+    --card: #1e2235;
+    --border: #2a2f4a;
+    --accent1: #6c63ff;
+    --accent2: #00d4aa;
+    --accent3: #ff6b6b;
+    --accent4: #ffd166;
+    --accent5: #4cc9f0;
+    --text: #e8eaf6;
+    --muted: #8892b0;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,15,26,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-size: 1.1rem; color: var(--accent1); }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: .85rem;
+    font-weight: 500; letter-spacing: .03em;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent2); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+    padding: 5rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(108,99,255,.18) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 40% at 80% 80%, rgba(0,212,170,.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(108,99,255,.15); border: 1px solid rgba(108,99,255,.4);
+    color: #a89fff; border-radius: 999px;
+    padding: .35rem 1rem; font-size: .8rem; font-weight: 600; letter-spacing: .06em;
+    margin-bottom: 2rem; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 1.2rem;
+    letter-spacing: -.02em;
+  }
+  .hero h1 span { color: var(--accent1); }
+  .hero .subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: var(--muted);
+    max-width: 600px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-photo {
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--accent1);
+    box-shadow: 0 0 0 6px rgba(108,99,255,.2);
+    margin-bottom: 2rem;
+    position: relative; z-index: 1;
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; margin-bottom: 3rem; }
+  .pill {
+    display: flex; align-items: center; gap: .4rem;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 999px; padding: .4rem 1rem;
+    font-size: .82rem; color: var(--muted);
+  }
+  .pill .dot { width: 7px; height: 7px; border-radius: 50%; }
+  .scroll-hint { color: var(--muted); font-size: .8rem; display: flex; flex-direction: column; align-items: center; gap: .4rem; }
+  .scroll-hint::after { content: '↓'; font-size: 1.2rem; animation: bounce 1.6s infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+  /* ── SECTION WRAPPER ── */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: .75rem; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--accent2);
+    margin-bottom: .6rem;
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .section-label::before { content: ''; display: block; width: 24px; height: 2px; background: var(--accent2); }
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800; line-height: 1.15;
+    margin-bottom: 2.5rem;
+  }
+  h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: .6rem; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    transition: border-color .25s, transform .25s;
+  }
+  .card:hover { border-color: var(--accent1); transform: translateY(-3px); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 1.5rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1.5rem; }
+
+  /* ── IDENTITY ── */
+  #identidade { background: linear-gradient(180deg, var(--bg) 0%, #121525 100%); }
+  .mvv-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1.5rem; margin-bottom: 2.5rem; }
+  .mvv-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 1.75rem; position: relative; overflow: hidden;
+  }
+  .mvv-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+  .mvv-card.missao::before { background: var(--accent1); }
+  .mvv-card.visao::before { background: var(--accent2); }
+  .mvv-card.valores::before { background: var(--accent4); }
+  .mvv-icon { font-size: 2rem; margin-bottom: .75rem; }
+  .mvv-label { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .5rem; }
+  .mvv-card.missao .mvv-label { color: var(--accent1); }
+  .mvv-card.visao .mvv-label { color: var(--accent2); }
+  .mvv-card.valores .mvv-label { color: var(--accent4); }
+  .mvv-card p { color: var(--muted); font-size: .92rem; line-height: 1.65; }
+
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .tag {
+    background: rgba(108,99,255,.12); border: 1px solid rgba(108,99,255,.3);
+    color: #b0aaff; border-radius: 8px;
+    padding: .3rem .75rem; font-size: .8rem; font-weight: 500;
+  }
+  .tag.green { background: rgba(0,212,170,.1); border-color: rgba(0,212,170,.3); color: var(--accent2); }
+  .tag.red { background: rgba(255,107,107,.1); border-color: rgba(255,107,107,.3); color: var(--accent3); }
+  .tag.yellow { background: rgba(255,209,102,.1); border-color: rgba(255,209,102,.3); color: var(--accent4); }
+  .tag.blue { background: rgba(76,201,240,.1); border-color: rgba(76,201,240,.3); color: var(--accent5); }
+
+  /* ── SWOT ── */
+  .swot-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .swot-cell {
+    background: var(--card); padding: 1.75rem;
+    transition: background .2s;
+  }
+  .swot-cell:hover { background: #232640; }
+  .swot-cell h4 {
+    font-size: .75rem; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; margin-bottom: 1rem; display: flex; align-items: center; gap: .4rem;
+  }
+  .swot-cell ul { list-style: none; display: flex; flex-direction: column; gap: .4rem; }
+  .swot-cell ul li { font-size: .88rem; color: var(--muted); display: flex; align-items: flex-start; gap: .5rem; }
+  .swot-cell ul li::before { content: '→'; flex-shrink: 0; margin-top: .05em; }
+  .swot-cell.forcas h4 { color: var(--accent2); }
+  .swot-cell.forcas ul li::before { color: var(--accent2); }
+  .swot-cell.fraquezas h4 { color: var(--accent3); }
+  .swot-cell.fraquezas ul li::before { color: var(--accent3); }
+  .swot-cell.opor h4 { color: var(--accent5); }
+  .swot-cell.opor ul li::before { color: var(--accent5); }
+  .swot-cell.ameacas h4 { color: var(--accent4); }
+  .swot-cell.ameacas ul li::before { color: var(--accent4); }
+
+  /* ── OBJETIVOS ── */
+  #objetivos { background: #0f1120; }
+  .timeline { position: relative; padding-left: 2.5rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: .75rem; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(180deg, var(--accent1), var(--accent2), var(--accent3));
+    border-radius: 2px;
+  }
+  .timeline-item { position: relative; margin-bottom: 2.5rem; }
+  .timeline-dot {
+    position: absolute; left: -2.1rem; top: .25rem;
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid var(--bg); z-index: 1;
+  }
+  .timeline-item:nth-child(1) .timeline-dot { background: var(--accent1); box-shadow: 0 0 10px var(--accent1); }
+  .timeline-item:nth-child(2) .timeline-dot { background: var(--accent2); box-shadow: 0 0 10px var(--accent2); }
+  .timeline-item:nth-child(3) .timeline-dot { background: var(--accent3); box-shadow: 0 0 10px var(--accent3); }
+  .timeline-badge {
+    display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; border-radius: 999px; padding: .2rem .7rem;
+    margin-bottom: .6rem;
+  }
+  .timeline-item:nth-child(1) .timeline-badge { background: rgba(108,99,255,.15); color: var(--accent1); border: 1px solid rgba(108,99,255,.3); }
+  .timeline-item:nth-child(2) .timeline-badge { background: rgba(0,212,170,.1); color: var(--accent2); border: 1px solid rgba(0,212,170,.3); }
+  .timeline-item:nth-child(3) .timeline-badge { background: rgba(255,107,107,.1); color: var(--accent3); border: 1px solid rgba(255,107,107,.3); }
+  .timeline-item h3 { font-size: 1.1rem; margin-bottom: .8rem; }
+  .obj-list { list-style: none; display: flex; flex-direction: column; gap: .45rem; }
+  .obj-list li { font-size: .9rem; color: var(--muted); display: flex; align-items: center; gap: .5rem; }
+  .obj-list li::before { content: '✦'; font-size: .6rem; flex-shrink: 0; }
+  .timeline-item:nth-child(1) .obj-list li::before { color: var(--accent1); }
+  .timeline-item:nth-child(2) .obj-list li::before { color: var(--accent2); }
+  .timeline-item:nth-child(3) .obj-list li::before { color: var(--accent3); }
+
+  /* ── MERCADO ── */
+  #mercado { background: linear-gradient(180deg, #0f1120 0%, var(--bg) 100%); }
+  .market-table { width: 100%; border-collapse: collapse; margin-bottom: 2rem; font-size: .87rem; }
+  .market-table th {
+    background: rgba(108,99,255,.15); color: var(--accent1);
+    font-weight: 700; letter-spacing: .04em;
+    padding: .75rem 1rem; text-align: left; border-bottom: 1px solid var(--border);
+  }
+  .market-table td { padding: .75rem 1rem; border-bottom: 1px solid rgba(255,255,255,.04); color: var(--muted); }
+  .market-table tr:hover td { background: rgba(255,255,255,.02); color: var(--text); }
+  .stars { color: var(--accent4); letter-spacing: .1em; }
+  .salary-badge {
+    display: inline-block; background: rgba(0,212,170,.1); border: 1px solid rgba(0,212,170,.25);
+    color: var(--accent2); border-radius: 6px; padding: .15rem .6rem; font-size: .8rem; font-weight: 600;
+  }
+
+  /* ── ESTRATÉGIA ── */
+  #estrategia { background: var(--bg); }
+  .competencia-bar { margin-bottom: 1.1rem; }
+  .comp-label { display: flex; justify-content: space-between; font-size: .85rem; color: var(--muted); margin-bottom: .35rem; }
+  .bar-track { background: rgba(255,255,255,.06); border-radius: 999px; height: 6px; overflow: hidden; }
+  .bar-fill {
+    height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    transition: width 1.2s cubic-bezier(.4,0,.2,1);
+    width: 0;
+  }
+
+  /* ── PLANO / ROADMAP ── */
+  #plano { background: #0a0c16; }
+  .roadmap-img { width: 100%; border-radius: 16px; border: 1px solid var(--border); display: block; }
+
+  .w5h2-grid { display: flex; flex-direction: column; gap: 2rem; }
+  .w5h2-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+  }
+  .w5h2-header {
+    background: linear-gradient(135deg, rgba(108,99,255,.2), rgba(0,212,170,.12));
+    padding: 1.25rem 1.75rem;
+    border-bottom: 1px solid var(--border);
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem;
+  }
+  .w5h2-table { width: 100%; }
+  .w5h2-table tr { border-bottom: 1px solid rgba(255,255,255,.04); }
+  .w5h2-table tr:last-child { border-bottom: none; }
+  .w5h2-table td { padding: .9rem 1.75rem; vertical-align: top; }
+  .w5h2-table td:first-child {
+    font-size: .72rem; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--accent1); white-space: nowrap;
+    width: 110px;
+  }
+  .w5h2-table td:last-child { color: var(--muted); font-size: .9rem; }
+
+  /* ── CURRÍCULO ── */
+  #curriculo { background: #0f1120; }
+  .cv-wrap {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+  }
+  .cv-img { width: 100%; display: block; }
+
+  /* ── VALUES ── */
+  #valores { background: var(--bg); }
+  .values-grid {
+    display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;
+    margin-bottom: 3rem;
+  }
+  .value-badge {
+    display: flex; flex-direction: column; align-items: center; gap: .4rem;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.5rem 1.25rem; min-width: 110px;
+    text-align: center;
+    transition: border-color .25s, transform .25s;
+  }
+  .value-badge:hover { border-color: var(--accent1); transform: translateY(-4px); }
+  .value-badge .vicon { font-size: 1.6rem; }
+  .value-badge span { font-size: .8rem; font-weight: 600; color: var(--muted); }
+
+  .final-box {
+    background: linear-gradient(135deg, rgba(108,99,255,.18), rgba(0,212,170,.1));
+    border: 1px solid rgba(108,99,255,.35);
+    border-radius: 20px; padding: 2.5rem;
+    text-align: center;
+  }
+  .final-box h3 {
+    font-family: 'Syne', sans-serif; font-size: 1.5rem;
+    margin-bottom: 1rem; color: var(--white);
+  }
+  .final-box p { color: var(--muted); font-size: 1rem; max-width: 640px; margin: 0 auto; line-height: 1.75; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--surface); border-top: 1px solid var(--border);
+    text-align: center; padding: 2rem;
+    font-size: .82rem; color: var(--muted);
+  }
+  footer strong { color: var(--accent2); }
+
+  /* ── ANIMATIONS ── */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .65s ease, transform .65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    .swot-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.6rem; }
+    .mvv-row { grid-template-columns: 1fr; }
+    section { padding: 3.5rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MA · Carreira</div>
+  <ul class="nav-links">
+    <li><a href="#identidade">Identidade</a></li>
+    <li><a href="#objetivos">Objetivos</a></li>
+    <li><a href="#mercado">Mercado</a></li>
+    <li><a href="#estrategia">Estratégia</a></li>
+    <li><a href="#plano">Plano</a></li>
+    <li><a href="#curriculo">Currículo</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img src="Cópia_de_CV-MatheusAraújo.png" class="hero-photo" alt="Matheus Araújo" onerror="this.style.display='none'">
+  <div class="hero-badge">🚀 Plano de Carreira · 2025–2030+</div>
+  <h1>Matheus<br><span>Araújo</span></h1>
+  <p class="subtitle">Tecnologia da Informação · Backend · Cibersegurança · Dados</p>
+  <div class="pill-row">
+    <div class="pill"><span class="dot" style="background:#6c63ff"></span>19 anos</div>
+    <div class="pill"><span class="dot" style="background:#00d4aa"></span>Embu das Artes, SP</div>
+    <div class="pill"><span class="dot" style="background:#ffd166"></span>Técnico em TI · Unasp</div>
+    <div class="pill"><span class="dot" style="background:#4cc9f0"></span>Estagiário em TI</div>
+  </div>
+  <p class="scroll-hint">Role para explorar</p>
+</section>
+
+<!-- 1. IDENTIDADE -->
+<section id="identidade">
+  <div class="container">
+    <div class="section-label">01 · Identidade Profissional</div>
+    <h2>Quem sou e<br>para onde vou</h2>
+
+    <div class="mvv-row reveal">
+      <div class="mvv-card missao">
+        <div class="mvv-icon">🎯</div>
+        <div class="mvv-label">Missão</div>
+        <p>Construir e aprimorar soluções para grandes sistemas, automatizando tarefas pesadas e facilitando a vida das pessoas — especialmente aquelas com dificuldade em tecnologia.</p>
+      </div>
+      <div class="mvv-card visao">
+        <div class="mvv-icon">🔭</div>
+        <div class="mvv-label">Visão</div>
+        <p>Chegar a um patamar de confiança em uma big tech e me tornar um especialista reconhecido na minha área de atuação.</p>
+      </div>
+      <div class="mvv-card valores">
+        <div class="mvv-icon">⭐</div>
+        <div class="mvv-label">Valores</div>
+        <div class="tag-cloud">
+          <span class="tag yellow">Proatividade</span>
+          <span class="tag yellow">Ética</span>
+          <span class="tag yellow">Respeito</span>
+          <span class="tag yellow">Colaboração</span>
+          <span class="tag yellow">Inclusão</span>
+          <span class="tag yellow">Responsabilidade</span>
+          <span class="tag yellow">Transparência</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Propósito -->
+    <div class="card reveal" style="margin-bottom:2rem">
+      <h3>💡 Meu Propósito</h3>
+      <p style="color:var(--muted)">Desejo me tornar um profissional especialista, capaz de resolver problemas de automação que desgastam a vida das pessoas, oferecer maior qualidade de vida através de novas soluções tecnológicas e explorar a fundo os recursos que a tecnologia pode oferecer.</p>
+    </div>
+
+    <!-- Áreas de interesse -->
+    <div class="reveal" style="margin-bottom:2.5rem">
+      <h3 style="margin-bottom:1rem">🔍 Áreas de Interesse</h3>
+      <div class="grid-2">
+        <div class="card">
+          <h3>⚙️ Desenvolvimento de Software</h3>
+          <p style="color:var(--muted); font-size:.9rem">Gosto de desenvolver sistemas, principalmente automações que resolvem problemas reais.</p>
+        </div>
+        <div class="card">
+          <h3>🤖 Inteligência Artificial</h3>
+          <p style="color:var(--muted); font-size:.9rem">Área dominante em crescimento, com enorme potencial transformador no mercado.</p>
+        </div>
+        <div class="card">
+          <h3>🔒 Cibersegurança</h3>
+          <p style="color:var(--muted); font-size:.9rem">Admiro o trabalho dos hackers do bem. Toda a parte de segurança e suas camadas me fascina.</p>
+        </div>
+        <div class="card">
+          <h3>📊 Ciência de Dados / Backend</h3>
+          <p style="color:var(--muted); font-size:.9rem">Prefiro o backend ao frontend — gosto de entender como as coisas funcionam por trás da interface.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SWOT -->
+    <div class="reveal" style="margin-bottom:2rem">
+      <h3 style="margin-bottom:1.2rem">📊 Análise SWOT</h3>
+      <div class="swot-grid">
+        <div class="swot-cell forcas">
+          <h4>💪 Forças</h4>
+          <ul>
+            <li>Facilidade com lógica</li>
+            <li>Curiosidade natural</li>
+            <li>Boa comunicação</li>
+            <li>Resistência e adaptabilidade</li>
+          </ul>
+        </div>
+        <div class="swot-cell fraquezas">
+          <h4>⚠️ Fraquezas</h4>
+          <ul>
+            <li>Pouca organização</li>
+            <li>Insegurança</li>
+            <li>Falta de inglês técnico</li>
+            <li>Falta de agilidade</li>
+          </ul>
+        </div>
+        <div class="swot-cell opor">
+          <h4>🌱 Oportunidades</h4>
+          <ul>
+            <li>Cursos gratuitos disponíveis</li>
+            <li>Eventos e hackathons</li>
+            <li>Oportunidades da faculdade</li>
+            <li>Vagas de estágio na área</li>
+          </ul>
+        </div>
+        <div class="swot-cell ameacas">
+          <h4>🚧 Ameaças</h4>
+          <ul>
+            <li>Mudanças rápidas do mercado</li>
+            <li>Exigência de experiência</li>
+            <li>Automação de funções</li>
+            <li>Desigualdade de acesso</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Competências técnicas -->
+    <div class="grid-2 reveal">
+      <div class="card">
+        <h3 style="margin-bottom:1rem">🛠 Competências Técnicas Atuais</h3>
+        <div class="tag-cloud">
+          <span class="tag">Lógica de Programação</span>
+          <span class="tag">Python</span>
+          <span class="tag">HTML / CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">React</span>
+          <span class="tag">C++</span>
+          <span class="tag">Git & GitHub</span>
+          <span class="tag">Robótica</span>
+          <span class="tag">Canva</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:1rem">📈 Para Desenvolver</h3>
+        <div class="competencia-bar">
+          <div class="comp-label"><span>JavaScript avançado</span><span>6 meses</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="40"></div></div>
+        </div>
+        <div class="competencia-bar">
+          <div class="comp-label"><span>Power BI</span><span>8 meses</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="25"></div></div>
+        </div>
+        <div class="competencia-bar">
+          <div class="comp-label"><span>SQL & Banco de Dados</span><span>1 ano</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="20"></div></div>
+        </div>
+        <div class="competencia-bar">
+          <div class="comp-label"><span>AWS / Cloud</span><span>1–2 anos</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="15"></div></div>
+        </div>
+        <div class="competencia-bar">
+          <div class="comp-label"><span>Cibersegurança</span><span>2–3 anos</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="10"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Socioemocionais -->
+    <div class="grid-2 reveal" style="margin-top:1.5rem">
+      <div class="card">
+        <h3 style="margin-bottom:1rem">🧠 Habilidades Socioemocionais que Tenho</h3>
+        <div class="tag-cloud">
+          <span class="tag green">Comunicação</span>
+          <span class="tag green">Liderança</span>
+          <span class="tag green">Colaboração</span>
+          <span class="tag green">Empatia</span>
+          <span class="tag green">Pensamento Crítico</span>
+          <span class="tag green">Resolução de Problemas</span>
+          <span class="tag green">Resiliência</span>
+          <span class="tag green">Criatividade</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:1rem">🌱 Habilidades a Desenvolver</h3>
+        <div class="tag-cloud">
+          <span class="tag red">Autocontrole</span>
+          <span class="tag red">Domínio Próprio</span>
+          <span class="tag red">Paciência</span>
+          <span class="tag red">Organização</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. OBJETIVOS -->
+<section id="objetivos">
+  <div class="container">
+    <div class="section-label">02 · Direcionamento</div>
+    <h2>Objetivos de<br>Carreira</h2>
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <span class="timeline-badge">Curto Prazo · até 6 meses</span>
+        <h3>Primeiros Passos</h3>
+        <ul class="obj-list">
+          <li>Desenvolver um pequeno projeto</li>
+          <li>Melhorar o perfil no LinkedIn</li>
+          <li>Melhorar a organização dos estudos</li>
+          <li>Iniciar inglês técnico</li>
+          <li>Iniciar uma nova certificação</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <span class="timeline-badge">Médio Prazo · 1–2 anos</span>
+        <h3>Crescimento e Consistência</h3>
+        <ul class="obj-list">
+          <li>Concluir mais de 2 certificações</li>
+          <li>Publicar projetos no GitHub</li>
+          <li>Participar de grandes projetos acadêmicos</li>
+          <li>Sair de estagiário para funcionário</li>
+          <li>Fortalecer networking</li>
+          <li>Ampliar portfólio</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <span class="timeline-badge">Longo Prazo · acima de 2 anos</span>
+        <h3>Especialização e Impacto</h3>
+        <ul class="obj-list">
+          <li>Empreender e estabelecer empresa</li>
+          <li>Atuar em Backend/Dados ou Cibersegurança</li>
+          <li>Trabalhar em empresa bancária (ex: Itaú)</li>
+          <li>Tornar-se dev Pleno/Sênior no iFood</li>
+          <li>Trabalho internacional e remoto</li>
+          <li>Morar fora do Brasil</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. MERCADO -->
+<section id="mercado">
+  <div class="container">
+    <div class="section-label">03 · Análise de Mercado</div>
+    <h2>O mercado de TI<br>em 2026</h2>
+
+    <div class="card reveal" style="overflow-x:auto; margin-bottom:2rem">
+      <table class="market-table">
+        <thead>
+          <tr>
+            <th>Área</th>
+            <th>Demanda</th>
+            <th>Salário Pleno</th>
+            <th>Perspectiva 2030</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong style="color:var(--text)">Backend</strong></td>
+            <td><span class="stars">★★★★★</span></td>
+            <td><span class="salary-badge">R$10–14k</span></td>
+            <td>Excelente</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--text)">Engenharia de Dados</strong></td>
+            <td><span class="stars">★★★★★</span></td>
+            <td><span class="salary-badge">R$11–15k</span></td>
+            <td>Excelente</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--text)">Ciência de Dados</strong></td>
+            <td><span class="stars">★★★★</span></td>
+            <td><span class="salary-badge">R$10–18k</span></td>
+            <td>Muito boa</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--text)">IA / Machine Learning</strong></td>
+            <td><span class="stars">★★★★★</span></td>
+            <td><span class="salary-badge">R$18k+</span></td>
+            <td>Excelente</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--text)">Cloud / DevOps</strong></td>
+            <td><span class="stars">★★★★★</span></td>
+            <td><span class="salary-badge">R$11–15k</span></td>
+            <td>Excelente</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--text)">Cibersegurança</strong></td>
+            <td><span class="stars">★★★★★</span></td>
+            <td><span class="salary-badge">R$10–16k</span></td>
+            <td>Excelente</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-3 reveal">
+      <div class="card">
+        <h3>📡 Tendências 2026</h3>
+        <div class="tag-cloud" style="margin-top:.75rem">
+          <span class="tag">IA Generativa</span>
+          <span class="tag">Automação</span>
+          <span class="tag">Cibersegurança</span>
+          <span class="tag">Cloud Computing</span>
+          <span class="tag">Análise de Dados</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>📈 Profissões em Alta</h3>
+        <div class="tag-cloud" style="margin-top:.75rem">
+          <span class="tag green">Eng. de Dados</span>
+          <span class="tag green">Backend Dev</span>
+          <span class="tag green">Esp. Cibersegurança</span>
+          <span class="tag green">Eng. de Cloud</span>
+          <span class="tag green">DevOps</span>
+          <span class="tag green">Eng. de IA</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>🤖 IA na Minha Carreira</h3>
+        <p style="color:var(--muted); font-size:.88rem; margin-top:.75rem">A IA pode automatizar front-end básico, alimentação de dados e verificação de erros. As competências humanas de lógica, experiência e raciocínio complexo continuam essenciais. Ferramentas como Claude, ChatGPT e Gemini serão aliadas no desenvolvimento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. ESTRATÉGIA -->
+<section id="estrategia">
+  <div class="container">
+    <div class="section-label">04 · Estratégias</div>
+    <h2>Desenvolvimento<br>e Presença Digital</h2>
+
+    <div class="grid-2 reveal" style="margin-bottom:2rem">
+      <div class="card">
+        <h3>🤝 Networking</h3>
+        <p style="color:var(--muted); font-size:.9rem; margin-bottom:1rem">Pessoas e comunidades para me aproximar:</p>
+        <div class="tag-cloud">
+          <span class="tag blue">Professores experientes</span>
+          <span class="tag blue">Colegas no mercado</span>
+          <span class="tag blue">Comunidades no Discord</span>
+          <span class="tag blue">Congressos</span>
+          <span class="tag blue">Grupos de programação</span>
+          <span class="tag blue">Projetos de extensão</span>
+          <span class="tag blue">Iniciação científica</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>🛠 Ferramentas Digitais</h3>
+        <div class="tag-cloud" style="margin-top:.5rem">
+          <span class="tag">LinkedIn</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">Figma</span>
+          <span class="tag">Trello</span>
+          <span class="tag">Copilot</span>
+          <span class="tag">Gemini</span>
+          <span class="tag">Claude</span>
+          <span class="tag">Notion</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2 reveal" style="margin-bottom:2rem">
+      <div class="card">
+        <h3>📜 Certificações Planejadas</h3>
+        <ul class="obj-list" style="margin-top:.75rem">
+          <li>Cibersegurança</li>
+          <li>AWS e Computação em Nuvem</li>
+          <li>Python e Análise de Dados</li>
+          <li>Power BI</li>
+          <li>Backend e APIs</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🌍 Inglês Técnico</h3>
+        <p style="color:var(--muted); font-size:.9rem">Essencial para leitura de documentação, comunidades internacionais, entrevistas globais, trabalho remoto e cursos de referência. Meta: inglês técnico nos próximos 6 meses, fluência em 2–3 anos.</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h3 style="margin-bottom:1rem">🔄 Estratégias de Atualização Contínua</h3>
+      <div class="tag-cloud">
+        <span class="tag">Notícias diárias</span>
+        <span class="tag">Seguir profissionais</span>
+        <span class="tag">Comunidades</span>
+        <span class="tag">Ler documentações</span>
+        <span class="tag">Fazer cursos</span>
+        <span class="tag">Desenvolver projetos</span>
+        <span class="tag">Open Source</span>
+        <span class="tag">Inglês técnico</span>
+        <span class="tag">Hackathons</span>
+        <span class="tag">Palestras & workshops</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PLANO DE AÇÃO -->
+<section id="plano">
+  <div class="container">
+    <div class="section-label">05 · Plano de Ação</div>
+    <h2>Roadmap &amp;<br>Método 5W2H</h2>
+
+    <!-- Roadmap image -->
+    <div class="reveal" style="margin-bottom:3rem">
+      <h3 style="margin-bottom:1rem">🗺 Roadmap de Carreira</h3>
+      <img src="ChatGPT_Image_21_de_jun__de_2026__22_57_07.png" alt="Roadmap de Carreira - Matheus Araújo" class="roadmap-img" onerror="this.style.display='none'">
+    </div>
+
+    <!-- 5W2H -->
+    <div class="w5h2-grid reveal">
+
+      <div class="w5h2-card">
+        <div class="w5h2-header">🎯 Meta 1 — Trabalhar no iFood (Backend ou Cibersegurança)</div>
+        <table class="w5h2-table">
+          <tr><td>O quê?</td><td>Conseguir vaga de tecnologia no iFood como dev backend ou segurança da informação</td></tr>
+          <tr><td>Por quê?</td><td>iFood é uma das maiores tech da América Latina, com sistemas de grande escala e alto impacto</td></tr>
+          <tr><td>Onde?</td><td>Remoto ou presencial no Brasil</td></tr>
+          <tr><td>Quando?</td><td>Em até 2 a 4 anos após consolidação técnica e portfólio</td></tr>
+          <tr><td>Quem?</td><td>Eu, recrutadores do iFood, mentores e comunidade tech</td></tr>
+          <tr><td>Como?</td><td>Estudar Python/Java/Node.js, estruturas de dados, criar projetos no GitHub, participar de seletivos e melhorar inglês</td></tr>
+          <tr><td>Quanto?</td><td>1–3h/dia de estudo · Cursos: R$ 0–500/mês · Esforço: alto e consistente</td></tr>
+        </table>
+      </div>
+
+      <div class="w5h2-card">
+        <div class="w5h2-header">🌐 Meta 2 — Trabalho Remoto para Empresas Internacionais</div>
+        <table class="w5h2-table">
+          <tr><td>O quê?</td><td>Conseguir vaga remota em desenvolvimento ou segurança para empresas globais</td></tr>
+          <tr><td>Por quê?</td><td>Maior flexibilidade, remuneração em moeda forte e acesso ao mercado global</td></tr>
+          <tr><td>Onde?</td><td>Home office, atuando para empresas fora do Brasil</td></tr>
+          <tr><td>Quando?</td><td>Em 3 a 5 anos, após experiência profissional inicial</td></tr>
+          <tr><td>Quem?</td><td>Eu, empresas internacionais, plataformas LinkedIn, Remote OK</td></tr>
+          <tr><td>Como?</td><td>Aprimorar inglês técnico, portfólio forte, contribuir em Open Source, experiência em empresa brasileira primeiro</td></tr>
+          <tr><td>Quanto?</td><td>1–2h/dia de inglês · Cursos: R$ 100–400/mês · Esforço: médio-alto</td></tr>
+        </table>
+      </div>
+
+      <div class="w5h2-card">
+        <div class="w5h2-header">✈️ Meta 3 — Morar fora do Brasil na área de Tecnologia</div>
+        <table class="w5h2-table">
+          <tr><td>O quê?</td><td>Viver em outro país trabalhando com tecnologia (visto de trabalho ou nomadismo digital)</td></tr>
+          <tr><td>Por quê?</td><td>Qualidade de vida, experiência internacional e crescimento profissional global</td></tr>
+          <tr><td>Onde?</td><td>Canadá, Portugal, Alemanha, Irlanda ou EUA</td></tr>
+          <tr><td>Quando?</td><td>Em 5 a 8 anos, após estabilidade financeira e carreira sólida</td></tr>
+          <tr><td>Quem?</td><td>Eu, empresas internacionais, órgãos de imigração, comunidade tech</td></tr>
+          <tr><td>Como?</td><td>Carreira sólida, trabalho remoto para empresa internacional, inglês avançado, pesquisa de vistos e planejamento financeiro</td></tr>
+          <tr><td>Quanto?</td><td>Anos de preparo · Mudança: R$ 20.000–80.000 · Esforço: muito alto</td></tr>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 6. CURRÍCULO -->
+<section id="curriculo">
+  <div class="container">
+    <div class="section-label">06 · Portfólio e Marca Pessoal</div>
+    <h2>Currículo &amp;<br>Presença Digital</h2>
+
+    <div class="grid-2 reveal" style="margin-bottom:2rem; align-items:start">
+      <div>
+        <h3 style="margin-bottom:1.2rem">📄 Currículo Profissional</h3>
+        <div class="cv-wrap">
+          <img src="Cópia_de_CV-MatheusAraújo.png" alt="Currículo Matheus Araújo" class="cv-img">
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:1.5rem">
+        <div class="card">
+          <h3>🌐 LinkedIn</h3>
+          <p style="color:var(--muted); font-size:.9rem; margin-bottom:.75rem">Perfil profissional ativo</p>
+          <a href="https://www.linkedin.com/in/matheus-ara%C3%BAjo-96399b335" target="_blank"
+             style="display:inline-flex; align-items:center; gap:.5rem; background:rgba(108,99,255,.15); border:1px solid rgba(108,99,255,.4); color:#b0aaff; border-radius:10px; padding:.6rem 1rem; text-decoration:none; font-size:.85rem; font-weight:600; transition:background .2s"
+             onmouseover="this.style.background='rgba(108,99,255,.3)'"
+             onmouseout="this.style.background='rgba(108,99,255,.15)'">
+            🔗 Acessar perfil no LinkedIn
+          </a>
+        </div>
+        <div class="card">
+          <h3>💻 Portfólio no GitHub</h3>
+          <p style="color:var(--muted); font-size:.9rem">Plano de construção ativo: publicar projetos pessoais e acadêmicos com documentação clara, contribuir para Open Source e, futuramente, criar um site pessoal integrado ao GitHub Pages.</p>
+        </div>
+        <div class="card">
+          <h3>✨ Marca que Quero Deixar</h3>
+          <p style="color:var(--muted); font-size:.9rem">Ser reconhecido como alguém <strong style="color:var(--text)">confiável, responsável, empático, inovador, humilde e disposto</strong> — que resolve problemas reais com tecnologia.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. VALORES FINAIS -->
+<section id="valores">
+  <div class="container">
+    <div class="section-label">07 · Valores &amp; Objetivo Final</div>
+    <h2>O que guia<br>minha jornada</h2>
+
+    <div class="values-grid reveal">
+      <div class="value-badge"><span class="vicon">⚡</span><span>Proatividade</span></div>
+      <div class="value-badge"><span class="vicon">⚖️</span><span>Ética</span></div>
+      <div class="value-badge"><span class="vicon">🤝</span><span>Respeito</span></div>
+      <div class="value-badge"><span class="vicon">🧩</span><span>Colaboração</span></div>
+      <div class="value-badge"><span class="vicon">🌈</span><span>Inclusão</span></div>
+      <div class="value-badge"><span class="vicon">🎯</span><span>Responsabilidade</span></div>
+      <div class="value-badge"><span class="vicon">🔍</span><span>Transparência</span></div>
+    </div>
+
+    <div class="final-box reveal">
+      <h3>🏆 Objetivo Final</h3>
+      <p>Ser especialista em <strong style="color:var(--accent2)">Backend, Engenharia de Dados ou Cibersegurança</strong>, criando soluções que automatizem processos e melhorem a vida das pessoas — tornando-me referência na área.</p>
+      <p style="margin-top:1rem; font-style:italic; font-size:.9rem; color:rgba(136,146,176,.7)">"Plano, constância e propósito me levam ao futuro que eu sonho construir." ⭐</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Plano de Carreira 2025–2030+ · <strong>Matheus Araújo de Almeida</strong> · Tecnologia da Informação</p>
+  <p style="margin-top:.4rem; font-size:.75rem">matheusalmeida66@outlook.com · Embu das Artes, SP</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => obs.observe(r));
+
+  // Bar animations
+  const barObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.bar-fill').forEach(b => {
+          b.style.width = b.dataset.width + '%';
+        });
+        barObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.card').forEach(c => barObs.observe(c));
+</script>
+
+</body>
+</html>
